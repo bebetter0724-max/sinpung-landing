@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bebetter0724-max.github.io/sinpung-landing/sitemap.xml
