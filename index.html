@@ -344,5 +344,19 @@ lb.addEventListener('click',close);addEventListener('keydown',function(e){if(e.k
 $('img.pl,#floor~p~figure img,figure img').forEach(function(im){if(im.closest('.phs'))return;im.style.cursor='zoom-in';im.addEventListener('click',function(){lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.classList.add('on')})});
 })();
 </script>
+<!-- 대표번호(1844-1909) 전화 버튼 클릭 기록 → 팀장 시트 '전화클릭' 탭 -->
+<script>
+(function(){
+  var PAGE = "신풍역더퍼스트_권나은과장";
+  var HOOK = "https://script.google.com/macros/s/AKfycby6eGHfQLLkiZeJ18_yWuY2os7wXg37v_nlMQ72buqlkV6wxpRZdZ5ntWvMSG_svrrs/exec";
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a || a.getAttribute("href").replace(/\D/g,"").indexOf("1844") !== 0) return;
+    var q = new URLSearchParams(location.search);
+    var b = new URLSearchParams({ event: "call", project: PAGE, source: q.get("utm_source") || q.get("src") || "직접 유입", url: location.href });
+    if (navigator.sendBeacon) navigator.sendBeacon(HOOK, b); else fetch(HOOK, { method: "POST", mode: "no-cors", body: b });
+  }, true);
+})();
+</script>
 </body>
 </html>
